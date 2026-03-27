@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCTAPAD — Virtual Drum Pad</title>
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+<div class="machine">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">OCTAPAD</div>
+    <div class="indicators">
+      <div class="led" id="led-r"></div>
+      <div class="led" id="led-c"></div>
+      <div class="led" id="led-p"></div>
+      <span style="font-size:0.55rem;color:#333;letter-spacing:0.1em;margin-left:4px">V2.4</span>
+    </div>
+  </div>
+
+  <!-- LCD Display -->
+  <div class="display-strip">
+    <span class="display-label">PAD</span>
+    <span class="display-value" id="disp-pad">--</span>
+    <span class="sep">|</span>
+    <span class="display-label">SOUND</span>
+    <span class="display-value" id="disp-sound">READY</span>
+    <span class="sep">|</span>
+    <span class="display-label">HITS</span>
+    <span class="display-value" id="disp-hits">0000</span>
+  </div>
+
+  <!-- Waveform visualizer -->
+  <div class="viz-wrap">
+    <canvas id="viz" height="40"></canvas>
+  </div>
+
+  <!-- Pad Grid -->
+  <div class="pad-grid" id="padGrid"></div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="knob-group">
+      <div class="knob" id="knob-rev" title="Reverb"></div>
+      <span class="knob-label">REV</span>
+    </div>
+    <div class="knob-group">
+      <div class="knob" id="knob-atk" style="--rot:30deg" title="Attack"></div>
+      <span class="knob-label">ATK</span>
+    </div>
+    <div class="knob-group">
+      <div class="knob" id="knob-dist" title="Dist"></div>
+      <span class="knob-label">DST</span>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button class="btn" id="btn-rec">● REC</button>
+    <button class="btn" id="btn-play">▶ PLAY</button>
+    <button class="btn" id="btn-clear">✕ CLR</button>
+
+    <div class="spacer"></div>
+
+    <div class="volume-wrap">
+      <span class="volume-label">VOL</span>
+      <input type="range" id="volSlider" min="0" max="100" value="80">
+    </div>
+  </div>
+
+  <div class="footer-note">KEYBOARD KEYS: 1 2 3 4 5 6 7 8 — TOUCH / CLICK SUPPORTED</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
